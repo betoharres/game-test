@@ -1,0 +1,292 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extras": {
+   "bin_md5": "85837f8c1adcdadda6b50a02bae5fe58"
+  }
+ },
+ "extensionsUsed": [
+  "EXT_texture_webp"
+ ],
+ "extensionsRequired": [
+  "EXT_texture_webp"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "NorthWing",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "lower_stop"
+  },
+  {
+   "mesh": 1,
+   "name": "lower_stop_col-colonly"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "lower_stop",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0
+   }
+  },
+  {
+   "doubleSided": true,
+   "name": "hall_lamp_panel",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.699999988079071,
+     0.699999988079071,
+     0.699999988079071,
+     1
+    ],
+    "metallicFactor": 0
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "lower_stop",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "lower_stop_col-colonly",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9
+     },
+     "indices": 10
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "extensions": {
+    "EXT_texture_webp": {
+     "source": 0
+    }
+   },
+   "sampler": 0
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/webp",
+   "name": "lower_stop",
+   "uri": "textures/lower_stop.webp"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 2003,
+   "max": [
+    5.449999809265137,
+    2.9499998092651367,
+    6.30000114440918
+   ],
+   "min": [
+    -5.449999809265137,
+    -0.0026177167892456055,
+    -6.299999237060547
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 2003,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 2003,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 2700,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 12,
+   "max": [
+    4.196000099182129,
+    2.5939998626708984,
+    4.326000213623047
+   ],
+   "min": [
+    -2.8939998149871826,
+    2.5939998626708984,
+    3.697999954223633
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 12,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 12,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 18,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 188,
+   "max": [
+    5.449999809265137,
+    2.9499998092651367,
+    6.30000114440918
+   ],
+   "min": [
+    -5.449999809265137,
+    0,
+    -6.299999237060547
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 188,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5123,
+   "count": 282,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 24036,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 24036,
+   "byteOffset": 24036,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 16024,
+   "byteOffset": 48072,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5400,
+   "byteOffset": 64096,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 144,
+   "byteOffset": 69496,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 144,
+   "byteOffset": 69640,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 96,
+   "byteOffset": 69784,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 36,
+   "byteOffset": 69880,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2256,
+   "byteOffset": 69916,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2256,
+   "byteOffset": 72172,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 564,
+   "byteOffset": 74428,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 74992,
+   "uri": "lower_stop.bin"
+  }
+ ]
+}

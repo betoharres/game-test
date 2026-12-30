@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/balloon.gd" id="1_balloon"]
+[ext_resource type="Shader" path="res://scenes/props/balloon.gdshader" id="2_latex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_latex"]
+shader = ExtResource("2_latex")
+
+[sub_resource type="SphereMesh" id="SphereMesh_skin"]
+material = SubResource("ShaderMaterial_latex")
+radius = 0.145
+height = 0.34
+radial_segments = 32
+rings = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_knot"]
+material = SubResource("ShaderMaterial_latex")
+top_radius = 0.006
+bottom_radius = 0.016
+height = 0.03
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_balloon"]
+radius = 0.155
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_balloon"]
+friction = 0.2
+bounce = 0.5
+
+[node name="Balloon" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 7
+mass = 0.05
+physics_material_override = SubResource("PhysicsMaterial_balloon")
+gravity_scale = 0.0
+linear_damp = 1.2
+angular_damp = 2.0
+script = ExtResource("1_balloon")
+
+[node name="Skin" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_skin")
+
+[node name="Knot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CylinderMesh_knot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_balloon")

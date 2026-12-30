@@ -11,7 +11,7 @@
 ## Project Contracts
 
 - Define gameplay inputs in `project.godot` and consume actions in code. Existing actions are `move_forward`, `move_back`, `move_left`, `move_right`, `jump`, and `sprint`; mouse release uses built-in `ui_cancel`.
-- Physics layer 1 is `World`; layer 2 is `Player`. The player is on layer 2 and scans layer 1 for body and ray collisions.
+- Physics layer 1 is `World`; layer 2 is `Player`; layer 3 is `Props` (pushed by players, never blocking them). The player is on layer 2 and scans layer 1 for body and ray collisions.
 - The compatibility renderer is intentional for non-Vulkan systems. Do not switch renderers incidentally.
 - Keep `scenes/levels/main.tscn` HUD instructions and `README.md` controls synchronized with input behavior.
 - `.godot/` is generated import/editor state and must not be edited or committed.

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://kvrpvnvsxbnm" path="res://scripts/ui/sound_meter.gd" id="6_sound_meter"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/placeholder_enemy.tscn" id="7_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/levels/north_wing.tscn" id="8_north_wing"]
+[ext_resource type="PackedScene" path="res://scenes/levels/lower_wing.tscn" id="9_lower_wing"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -83,10 +84,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.98825, -0.219008, 5.20225
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCollision" unique_id=461834392]
 shape = SubResource("BoxShape_floor")
 
-[node name="NorthWing" parent="." instance=ExtResource("8_north_wing")]
+[node name="NorthWing" parent="." unique_id=2005102042 instance=ExtResource("8_north_wing")]
+
+[node name="LowerWing" parent="." unique_id=1985406577 instance=ExtResource("9_lower_wing")]
 
 [node name="PlaceholderEnemy" parent="." unique_id=1177617188 instance=ExtResource("7_enemy")]
 transform = Transform3D(0.034804612, 0, -0.9993941, 0, 1, 0, 0.9993941, 0, 0.034804612, -19.683872, 1.6, 5.163124)
+visible = false
 
 [node name="Players" type="Node3D" parent="." unique_id=1362598286]
 
@@ -163,7 +167,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 18
-text = "WASD  Move    Shift  Sprint    Space  Jump
+text = "WASD  Move (into ladders: climb)    Shift  Sprint    Space  Jump
 Hold Ctrl  Crouch    Hold Q/E  Lean    Mouse  Look    Right Click  Zoom
 Escape  Release mouse    Left Click  Capture mouse"
 

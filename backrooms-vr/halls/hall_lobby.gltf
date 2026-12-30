@@ -3,7 +3,7 @@
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "version": "2.0",
   "extras": {
-   "bin_md5": "7611b304f13b71c01f4fb9577f988b5e"
+   "bin_md5": "d809c5dba175cf325161c5a15fa36c56"
   }
  },
  "extensionsUsed": [
@@ -115,7 +115,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 728,
+   "count": 816,
    "max": [
     5.100002288818359,
     2.669999837875366,
@@ -131,19 +131,19 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 728,
+   "count": 816,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 728,
+   "count": 816,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 1050,
+   "count": 1182,
    "type": "SCALAR"
   },
   {
@@ -183,7 +183,7 @@
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 180,
+   "count": 188,
    "max": [
     5.100002288818359,
     2.669999837875366,
@@ -199,81 +199,81 @@
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 180,
+   "count": 188,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5123,
-   "count": 270,
+   "count": 282,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 8736,
+   "byteLength": 9792,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 8736,
-   "byteOffset": 8736,
+   "byteLength": 9792,
+   "byteOffset": 9792,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 5824,
-   "byteOffset": 17472,
+   "byteLength": 6528,
+   "byteOffset": 19584,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 2100,
-   "byteOffset": 23296,
+   "byteLength": 2364,
+   "byteOffset": 26112,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 96,
-   "byteOffset": 25396,
+   "byteOffset": 28476,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 96,
-   "byteOffset": 25492,
+   "byteOffset": 28572,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 64,
-   "byteOffset": 25588,
+   "byteOffset": 28668,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 24,
-   "byteOffset": 25652,
+   "byteOffset": 28732,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteLength": 2160,
-   "byteOffset": 25676,
+   "byteLength": 2256,
+   "byteOffset": 28756,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 2160,
-   "byteOffset": 27836,
+   "byteLength": 2256,
+   "byteOffset": 31012,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 540,
-   "byteOffset": 29996,
+   "byteLength": 564,
+   "byteOffset": 33268,
    "target": 34963
   }
  ],
@@ -285,7 +285,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 30536,
+   "byteLength": 33832,
    "uri": "hall_lobby.bin"
   }
  ]

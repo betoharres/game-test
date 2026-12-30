@@ -22,6 +22,9 @@ parser.add_argument("--only", nargs="*")
 parser.add_argument("--out", default=os.path.dirname(HERE))
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
+UNLIT = {"lower_sky"}  # Exported to ignore Godot's ambient light: the painting is the light.
+SCALE = {"lower_sky": 2}  # Texture size multiplier for halls with far more surface.
+
 scene = bpy.data.scenes["NorthWing"]
 bpy.context.window.scene = scene
 view = bpy.context.view_layer
@@ -99,7 +102,8 @@ def select(*objects):
 # Bake every hall before touching materials: each one lights its neighbours.
 images = {}
 for hall in halls:
-    image = bpy.data.images.new(hall.name, args.size, args.size, alpha=False)
+    size = args.size * SCALE.get(hall.name, 1)
+    image = bpy.data.images.new(hall.name, size, size, alpha=False)
     for slot in hall.material_slots:
         nodes = slot.material.node_tree.nodes
         node = nodes.get("BakeTarget") or nodes.new("ShaderNodeTexImage")
@@ -148,6 +152,10 @@ for hall in halls:
     with open(path + ".gltf") as f:
         data = json.load(f)
     data["asset"]["extras"] = {"bin_md5": digest}
+    if hall.name in UNLIT:
+        for material in data["materials"]:
+            material.setdefault("extensions", {})["KHR_materials_unlit"] = {}
+        data["extensionsUsed"] = sorted({*data.get("extensionsUsed", []), "KHR_materials_unlit"})
     with open(path + ".gltf", "w") as f:
         json.dump(data, f, indent=1)
 print("DONE")

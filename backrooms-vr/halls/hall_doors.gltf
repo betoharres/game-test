@@ -3,7 +3,7 @@
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "version": "2.0",
   "extras": {
-   "bin_md5": "59b5aedbecb0275df8a262052cbd8fc3"
+   "bin_md5": "70e9b22c4efc9bb639add458f2fbaade"
   }
  },
  "extensionsUsed": [
@@ -115,7 +115,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 3632,
+   "count": 3528,
    "max": [
     9,
     2.669999837875366,
@@ -124,26 +124,26 @@
    "min": [
     -9,
     0,
-    -1.4000005722045898
+    -1.5
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 3632,
+   "count": 3528,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 3632,
+   "count": 3528,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 5448,
+   "count": 5292,
    "type": "SCALAR"
   },
   {
@@ -183,7 +183,7 @@
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 312,
+   "count": 308,
    "max": [
     9,
     2.669999837875366,
@@ -192,88 +192,88 @@
    "min": [
     -9,
     0,
-    -1.4000005722045898
+    -1.5
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 312,
+   "count": 308,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5123,
-   "count": 468,
+   "count": 462,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 43584,
+   "byteLength": 42336,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 43584,
-   "byteOffset": 43584,
+   "byteLength": 42336,
+   "byteOffset": 42336,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 29056,
-   "byteOffset": 87168,
+   "byteLength": 28224,
+   "byteOffset": 84672,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 10896,
-   "byteOffset": 116224,
+   "byteLength": 10584,
+   "byteOffset": 112896,
    "target": 34963
   },
   {
    "buffer": 0,
    "byteLength": 144,
-   "byteOffset": 127120,
+   "byteOffset": 123480,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 144,
-   "byteOffset": 127264,
+   "byteOffset": 123624,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 96,
-   "byteOffset": 127408,
+   "byteOffset": 123768,
    "target": 34962
   },
   {
    "buffer": 0,
    "byteLength": 36,
-   "byteOffset": 127504,
+   "byteOffset": 123864,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteLength": 3744,
-   "byteOffset": 127540,
+   "byteLength": 3696,
+   "byteOffset": 123900,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3744,
-   "byteOffset": 131284,
+   "byteLength": 3696,
+   "byteOffset": 127596,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 936,
-   "byteOffset": 135028,
+   "byteLength": 924,
+   "byteOffset": 131292,
    "target": 34963
   }
  ],
@@ -285,7 +285,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 135964,
+   "byteLength": 132216,
    "uri": "hall_doors.bin"
   }
  ]

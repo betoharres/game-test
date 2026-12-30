@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_bathroom.gltf" id="1_lower_bathroom"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_stairwell.gltf" id="2_lower_stairwell"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_ladder.gltf" id="3_lower_ladder"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_bedroom.gltf" id="4_lower_bedroom"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_stop.gltf" id="5_lower_stop"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_mural.gltf" id="6_lower_mural"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_clouds.gltf" id="7_lower_clouds"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_balloons.gltf" id="8_lower_balloons"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_dip.gltf" id="9_lower_dip"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/lower_sky.gltf" id="10_lower_sky"]
+[ext_resource type="Script" path="res://scripts/world/ladder.gd" id="11_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/props/balloon.tscn" id="12_balloon"]
+
+[node name="LowerWing" type="Node3D"]
+
+[node name="LowerBathroom" parent="." instance=ExtResource("1_lower_bathroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, -0.12, -11.61)
+
+[node name="LowerStairwell" parent="." instance=ExtResource("2_lower_stairwell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -4.78, -13.75)
+
+[node name="LowerLadder" parent="." instance=ExtResource("3_lower_ladder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.95, -4.78, -19.65)
+
+[node name="LowerBedroom" parent="." instance=ExtResource("4_lower_bedroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, -1.78, -20.2)
+
+[node name="LowerStop" parent="." instance=ExtResource("5_lower_stop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, -1.78, -28.2)
+
+[node name="LowerMural" parent="." instance=ExtResource("6_lower_mural")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, -1.78, -33.4)
+
+[node name="LowerClouds" parent="." instance=ExtResource("7_lower_clouds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.4, -1.78, -30.2)
+
+[node name="LowerBalloons" parent="." instance=ExtResource("8_lower_balloons")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.525, -1.78, -28.15)
+
+[node name="LowerDip" parent="." instance=ExtResource("9_lower_dip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.3, -1.78, -28.55)
+
+[node name="LowerSky" parent="." instance=ExtResource("10_lower_sky")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.5, -4.78, -18.2)
+
+[node name="HatchLadder" type="Area3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.05, -2.62, -11.6)
+script = ExtResource("11_ladder")
+height = 2.5
+hold_distance = 0.5
+
+[node name="WallLadder" type="Area3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.2, -4.78, -19.62)
+script = ExtResource("11_ladder")
+height = 3.0
+hold_distance = 0.62
+
+[node name="Balloons" type="Node3D" parent="."]
+
+[node name="Balloon1" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, -0.53, -30.55)
+
+[node name="Balloon2" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.45, 0.44, -29.9)
+
+[node name="Balloon3" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0.24, -29.3)
+color = Color(0.62, 0.06, 0.015, 1)
+
+[node name="Balloon4" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.6, 0.10, -28.5)
+color = Color(0.6, 0.42, 0.03, 1)
+
+[node name="Balloon5" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.05, -0.03, -28)
+
+[node name="Balloon6" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.95, -0.16, -29.3)
+
+[node name="Balloon7" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0.12, -28.5)
+color = Color(0.01, 0.03, 0.22, 1)
+
+[node name="Balloon8" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.08, -0.76, -28.75)
+color = Color(0.62, 0.06, 0.015, 1)
+
+[node name="Balloon9" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, -0.73, -30)
+color = Color(0.6, 0.42, 0.03, 1)
+
+[node name="Balloon10" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.92, -0.20, -27.4)
+color = Color(0.62, 0.06, 0.015, 1)
+
+[node name="Balloon11" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, -0.40, -25.6)
+color = Color(0.01, 0.03, 0.22, 1)
+
+[node name="Balloon12" parent="Balloons" instance=ExtResource("12_balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.02, -0.18, -26.1)
+color = Color(0.6, 0.42, 0.03, 1)

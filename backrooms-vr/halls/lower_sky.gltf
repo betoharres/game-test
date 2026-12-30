@@ -1,0 +1,216 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extras": {
+   "bin_md5": "79328baefb55bfea02a385d283e0ca42"
+  }
+ },
+ "extensionsUsed": [
+  "EXT_texture_webp",
+  "KHR_materials_unlit"
+ ],
+ "extensionsRequired": [
+  "EXT_texture_webp"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "NorthWing",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "lower_sky"
+  },
+  {
+   "mesh": 1,
+   "name": "lower_sky_col-colonly"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "lower_sky",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0
+   },
+   "extensions": {
+    "KHR_materials_unlit": {}
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "lower_sky",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "lower_sky_col-colonly",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5
+     },
+     "indices": 6
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "extensions": {
+    "EXT_texture_webp": {
+     "source": 0
+    }
+   },
+   "sampler": 0
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/webp",
+   "name": "lower_sky",
+   "uri": "textures/lower_sky.webp"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1976,
+   "max": [
+    7.5,
+    9,
+    7.000000953674316
+   ],
+   "min": [
+    -7.5,
+    0,
+    -5
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1976,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1976,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 2964,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 87,
+   "max": [
+    7.5,
+    9,
+    7.000000953674316
+   ],
+   "min": [
+    -7.5,
+    0,
+    -5
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 87,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 129,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 23712,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 23712,
+   "byteOffset": 23712,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 15808,
+   "byteOffset": 47424,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5928,
+   "byteOffset": 63232,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1044,
+   "byteOffset": 69160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1044,
+   "byteOffset": 70204,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 258,
+   "byteOffset": 71248,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 71508,
+   "uri": "lower_sky.bin"
+  }
+ ]
+}

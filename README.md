@@ -30,7 +30,8 @@ See [Experimental Multiplayer Tutorial](MULTIPLAYER.md) for LAN and internet con
 - `Shift`: sprint for up to about four seconds; stamina starts regenerating 2.5 seconds after sprinting stops
 - Hold `Ctrl`: crouch
 - Hold `Q` / `E`: lean left / right
-- `Space`: jump
+- `Space`: jump, or let go of a ladder
+- Ladders: walk into one to climb; move in any other direction to climb down
 - Mouse: look
 - Hold right click: zoom the camera by 60% over 0.7 seconds
 - `Escape`: release the mouse
@@ -41,6 +42,9 @@ See [Experimental Multiplayer Tutorial](MULTIPLAYER.md) for LAN and internet con
 - `project.godot`: project settings and input actions
 - `scenes/levels/main.tscn`: starting level, multiplayer session, and HUD
 - `scenes/levels/north_wing.tscn`: hall variations that loop from the start corridor to the exit doors
+- `scenes/levels/lower_wing.tscn`: areas under the bathroom hatch, looping from the doors hall to the lobby
+- `scenes/props/balloon.tscn`: floating balloon that drifts when a player touches it
+- `scripts/world/ladder.gd`: climbable zone placed in front of a ladder mesh
 - `backrooms-vr/halls/`: one light-baked glTF per hall; `source/` holds the Blender file and scripts
 - `scenes/effects/retro_screen_effect.tscn`: reusable full-screen retro post-process
 - `scenes/player/player.tscn`: reusable player node tree
@@ -67,13 +71,36 @@ The start corridor continues east into a loop of connected halls that re-enters 
 8. `HallLobby`: vestibule behind the exit doors
 9. `HallService`: dark, narrow bypass between the doors and baffles halls; crouch to pass under the duct
 
-Each hall is a separate glTF whose collision is generated on import from its `-colonly` mesh. To change one, edit `backrooms-vr/halls/source/build_halls.py` and run it inside Blender, save the `NorthWing` scene as `halls.blend` (or edit that file directly), then bake and export:
+## Lower Wing
+
+One door in `HallDoors` stands open. It leads into a bathroom with a hatch in the floor, and from there through areas modelled after the images in `references/`, in their numbered order:
+
+| Area | Reference | What it is |
+| --- | --- | --- |
+| `LowerBathroom` | `bathroom/` | bathroom with a ladder going down a floor hatch |
+| `LowerStairwell` | `bathroom/` | narrow wooden staircase |
+| `LowerLadder` | `1.jpg` | tall hall; climb to the hole in the wall and crouch through |
+| `LowerBedroom` | `2.jpg` | attic bedroom |
+| `LowerStop` | `3.jpg` | dark room with a reversed stop sign |
+| `LowerMural` | `4.jpg` | long corridor painted with hills and sky |
+| `LowerClouds` | `5.jpg` | sitting room with cloud wallpaper |
+| `LowerBalloons` | `6.jpg` | hallway of floating balloons |
+| `LowerDip` | `7.jpg` | floor drops away behind a warning sign; a ramp also leads down |
+| `LowerSky` | `8.jpg` | sky room; the stairs end at a black doorway into `HallLobby` |
+
+The route can be walked in both directions.
+
+## Editing Halls
+
+Each hall is a separate glTF whose collision is generated on import from its `-colonly` mesh. To change one, edit `build_halls.py` (north wing) or `lower_wing.py` in `backrooms-vr/halls/source/`, run `build_halls.py` inside Blender, save the `NorthWing` scene as `halls.blend` (or edit that file directly), then bake and export:
 
 ```bash
 blender -b backrooms-vr/halls/source/halls.blend --python backrooms-vr/halls/source/bake_halls.py
 ```
 
-Use `-- --samples 128 --size 1024` for a quick preview. Halls light each other, so rebake all of them after moving walls or lamps. If a hall's bounds change, copy its printed `ORIGIN` into `north_wing.tscn`.
+Use `-- --samples 128 --size 1024` for a quick preview, and `--only lower_dip lower_sky` to bake selected halls. Halls light their neighbours, so rebake those too after moving walls or lamps. If a hall's bounds change, copy its printed `ORIGIN` into the wing's scene.
+
+`hall_kit.py` holds the shared geometry builder and materials; `patterns.py` paints the wallpapers, murals and sky.
 
 ## Tests
 

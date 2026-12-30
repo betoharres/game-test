@@ -10,6 +10,9 @@ const FOOTSTEP_STREAMS: Array[AudioStream] = [
 	preload("res://sounds/footsteps/data_pion-st3-footstep-sfx-323056.mp3"),
 ]
 
+## Height above the upper floor at which a climber steps off a ladder.
+const LADDER_TOP_CLEARANCE := 0.04
+
 @export_group("Movement")
 @export var walk_speed: float = 2.5
 @export var sprint_speed: float = 3.8
@@ -20,6 +23,7 @@ const FOOTSTEP_STREAMS: Array[AudioStream] = [
 @export var jump_velocity: float = 6.0
 @export_range(0.8, 2.0, 0.05) var crouch_height: float = 1.1
 @export_range(0.1, 10.0, 0.1) var crouch_transition_speed: float = 4.0
+@export_range(0.1, 5.0, 0.1) var climb_speed: float = 1.4
 
 @export_group("Sprint Stamina")
 @export_range(0.1, 30.0, 0.1) var sprint_duration: float = 4.0
@@ -176,6 +180,8 @@ var current_sound_radius: float = 0.0:
 		sound_radius_changed.emit(current_sound_radius, get_max_sound_radius())
 var _stamina_regeneration_cooldown: float = 0.0
 var _sprint_exhausted: bool = false
+var _ladder: Ladder
+var _has_let_go_of_ladder := false
 var _sprint_noise_tween: Tween
 var _is_sprint_noise_effect_active := false
 var _exhaustion_vignette_tween: Tween
@@ -297,20 +303,74 @@ func _physics_process(delta: float) -> void:
 	)
 	var acceleration := ground_acceleration if is_on_floor() else air_acceleration
 
-	velocity.x = move_toward(velocity.x, movement_direction.x * target_speed, acceleration * delta)
-	velocity.z = move_toward(velocity.z, movement_direction.z * target_speed, acceleration * delta)
-
 	if is_on_floor():
-		if Input.is_action_just_pressed("jump") and not is_crouching:
-			velocity.y = jump_velocity
+		_has_let_go_of_ladder = false
+	if _is_climbing(movement_direction):
+		velocity = _get_climb_velocity(movement_direction, delta)
+		if Input.is_action_just_pressed("jump"):
+			_has_let_go_of_ladder = true
+			velocity = _ladder.global_basis.z * walk_speed
 	else:
-		velocity.y -= _gravity * delta
+		velocity.x = move_toward(
+			velocity.x, movement_direction.x * target_speed, acceleration * delta
+		)
+		velocity.z = move_toward(
+			velocity.z, movement_direction.z * target_speed, acceleration * delta
+		)
+		if is_on_floor():
+			if Input.is_action_just_pressed("jump") and not is_crouching:
+				velocity.y = jump_velocity
+		else:
+			velocity.y -= _gravity * delta
 
 	move_and_slide()
 	_update_sound_radius(not input_direction.is_zero_approx(), is_sprinting)
 	_update_footsteps(delta, not input_direction.is_zero_approx(), is_sprinting)
 	var lean_input := Input.get_axis("lean_left", "lean_right")
 	_update_camera_motion(delta, is_sprinting, lean_input)
+
+
+func enter_ladder(ladder: Ladder) -> void:
+	_ladder = ladder
+
+
+func exit_ladder(ladder: Ladder) -> void:
+	if _ladder == ladder:
+		_ladder = null
+
+
+func _is_climbing(movement_direction: Vector3) -> bool:
+	if _ladder == null or _has_let_go_of_ladder:
+		return false
+	var feet := global_position.y - _ladder.global_position.y
+	if not is_on_floor():
+		return feet <= _ladder.height + LADDER_TOP_CLEARANCE * 2.0
+	# Standing at the foot: only grab the ladder when walking into it.
+	return feet < _ladder.height * 0.5 and _is_moving_toward_ladder(movement_direction)
+
+
+func _is_moving_toward_ladder(movement_direction: Vector3) -> bool:
+	return movement_direction.dot(-_ladder.global_basis.z) > 0.3
+
+
+## Moving toward the ladder climbs, any other direction descends, and no input holds on.
+func _get_climb_velocity(movement_direction: Vector3, delta: float) -> Vector3:
+	var offset := global_position - _ladder.global_position
+	var outward := _ladder.global_basis.z
+	var sideways := _ladder.global_basis.x
+	var rise := _ladder.height + LADDER_TOP_CLEARANCE - offset.y
+	var distance_error := _ladder.hold_distance - offset.dot(outward)
+	var climb := Vector3.ZERO
+	if _is_moving_toward_ladder(movement_direction):
+		climb.y = clampf(rise / delta, -climb_speed, climb_speed)
+		if rise < LADDER_TOP_CLEARANCE and distance_error > -0.15:
+			# Feet are above the upper floor: step off onto it.
+			return climb - outward * climb_speed
+	elif not movement_direction.is_zero_approx():
+		climb.y = -climb_speed
+	climb += outward * clampf(distance_error * 6.0, -climb_speed, climb_speed)
+	climb -= sideways * clampf(offset.dot(sideways) * 6.0, -climb_speed, climb_speed)
+	return climb
 
 
 func _cache_stance_geometry() -> void:
