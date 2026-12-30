@@ -1,4 +1,4 @@
-class_name PlaceholderEnemy
+class_name Monster
 extends Node3D
 
 signal state_changed(previous_state: State, current_state: State)
@@ -11,6 +11,8 @@ enum State {
 
 const VISION_ATTACK_RANGE_RATIO := 2.0 / 3.0
 const CONE_SEGMENTS := 24
+const CONE_HEIGHT := 0.9
+const IDLE_ANIMATION := &"idle"
 
 @export_group("Vision")
 @export_range(1.0, 30.0, 0.5) var vision_range: float = 12.0
@@ -21,25 +23,25 @@ const CONE_SEGMENTS := 24
 @export_group("Hearing")
 @export_range(0.0, 30.0, 0.5) var hearing_attack_distance: float = 5.0
 
-@export_group("State Colors")
+@export_group("Debug")
+## Draws the vision cone, tinted by the current state.
+@export var show_vision_cone: bool = false
 @export var relaxed_color := Color(0.18, 0.9, 0.28, 1.0)
 @export var suspicious_color := Color(1.0, 0.82, 0.12, 1.0)
 @export var attacking_color := Color(0.95, 0.08, 0.06, 1.0)
-@export var vision_cone_color := Color(1.0, 0.84, 0.18, 0.16)
 
-@onready var body: MeshInstance3D = $Body
+@onready var animation_player: AnimationPlayer = $Model/AnimationPlayer
 @onready var vision_origin: Marker3D = $VisionOrigin
 @onready var vision_cone: MeshInstance3D = $VisionCone
 
 var current_state: State = State.RELAXED
-var _body_material: StandardMaterial3D
+var _cone_fill_material: StandardMaterial3D
+var _cone_outline_material: StandardMaterial3D
 
 
 func _ready() -> void:
-	var source_material := body.get_active_material(0) as StandardMaterial3D
-	assert(source_material != null, "The placeholder enemy requires a StandardMaterial3D.")
-	_body_material = source_material.duplicate() as StandardMaterial3D
-	body.material_override = _body_material
+	animation_player.play(IDLE_ANIMATION)
+	vision_cone.visible = show_vision_cone
 	_build_vision_cone()
 	_apply_state_color()
 
@@ -139,57 +141,46 @@ func _set_state(next_state: State) -> void:
 
 
 func _apply_state_color() -> void:
-	if _body_material == null:
-		return
-
+	var color := relaxed_color
 	match current_state:
 		State.SUSPICIOUS:
-			_body_material.albedo_color = suspicious_color
+			color = suspicious_color
 		State.ATTACKING:
-			_body_material.albedo_color = attacking_color
-		_:
-			_body_material.albedo_color = relaxed_color
+			color = attacking_color
+	_cone_fill_material.albedo_color = Color(color, 0.16)
+	_cone_outline_material.albedo_color = Color(color, 0.55)
 
 
 func _build_vision_cone() -> void:
-	var fill_material := StandardMaterial3D.new()
-	fill_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	fill_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	fill_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	fill_material.albedo_color = vision_cone_color
-
-	var outline_material := fill_material.duplicate() as StandardMaterial3D
-	outline_material.albedo_color = Color(
-		vision_cone_color.r,
-		vision_cone_color.g,
-		vision_cone_color.b,
-		0.55
-	)
+	_cone_fill_material = StandardMaterial3D.new()
+	_cone_fill_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_cone_fill_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_cone_fill_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_cone_outline_material = _cone_fill_material.duplicate() as StandardMaterial3D
 
 	var cone_mesh := ImmediateMesh.new()
 	var half_angle := deg_to_rad(vision_angle_degrees * 0.5)
-	var cone_height := -0.72
-	var origin := Vector3(0.0, cone_height, 0.0)
+	var origin := Vector3(0.0, CONE_HEIGHT, 0.0)
 
-	cone_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, fill_material)
+	cone_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _cone_fill_material)
 	for segment in CONE_SEGMENTS:
 		var angle_a := lerpf(-half_angle, half_angle, float(segment) / CONE_SEGMENTS)
 		var angle_b := lerpf(-half_angle, half_angle, float(segment + 1) / CONE_SEGMENTS)
 		cone_mesh.surface_add_vertex(origin)
-		cone_mesh.surface_add_vertex(_cone_point(angle_a, cone_height))
-		cone_mesh.surface_add_vertex(_cone_point(angle_b, cone_height))
+		cone_mesh.surface_add_vertex(_cone_point(angle_a, CONE_HEIGHT))
+		cone_mesh.surface_add_vertex(_cone_point(angle_b, CONE_HEIGHT))
 	cone_mesh.surface_end()
 
-	cone_mesh.surface_begin(Mesh.PRIMITIVE_LINES, outline_material)
+	cone_mesh.surface_begin(Mesh.PRIMITIVE_LINES, _cone_outline_material)
 	cone_mesh.surface_add_vertex(origin)
-	cone_mesh.surface_add_vertex(_cone_point(-half_angle, cone_height))
+	cone_mesh.surface_add_vertex(_cone_point(-half_angle, CONE_HEIGHT))
 	cone_mesh.surface_add_vertex(origin)
-	cone_mesh.surface_add_vertex(_cone_point(half_angle, cone_height))
+	cone_mesh.surface_add_vertex(_cone_point(half_angle, CONE_HEIGHT))
 	for segment in CONE_SEGMENTS:
 		var angle_a := lerpf(-half_angle, half_angle, float(segment) / CONE_SEGMENTS)
 		var angle_b := lerpf(-half_angle, half_angle, float(segment + 1) / CONE_SEGMENTS)
-		cone_mesh.surface_add_vertex(_cone_point(angle_a, cone_height))
-		cone_mesh.surface_add_vertex(_cone_point(angle_b, cone_height))
+		cone_mesh.surface_add_vertex(_cone_point(angle_a, CONE_HEIGHT))
+		cone_mesh.surface_add_vertex(_cone_point(angle_b, CONE_HEIGHT))
 	cone_mesh.surface_end()
 
 	vision_cone.mesh = cone_mesh

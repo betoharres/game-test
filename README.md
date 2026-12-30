@@ -48,14 +48,21 @@ See [Experimental Multiplayer Tutorial](MULTIPLAYER.md) for LAN and internet con
 - `backrooms-vr/halls/`: one light-baked glTF per hall; `source/` holds the Blender file and scripts
 - `scenes/effects/retro_screen_effect.tscn`: reusable full-screen retro post-process
 - `scenes/player/player.tscn`: reusable player node tree
-- `scenes/enemies/placeholder_enemy.tscn`: stationary enemy detection placeholder
+- `scenes/enemies/monster.tscn`: stationary enemy that sways in place and detects players
+- `characters/monster/`: the monster's model; `source/` holds the Blender file and the scripts that build it
 - `scripts/player/first_person_controller.gd`: movement and camera controller
 
 Player tuning values are exported on the root of `player.tscn`. The camera includes a three-meter `InteractionRay` ready for interaction logic.
 
 The HUD's hearing-signature meter shows how far the local player's movement can alert enemies. Crouching, walking, and sprinting use separate exported sound radii. Nodes that enemies are allowed to hear belong to the `detectable_sound_emitters` Godot group and expose a `current_sound_radius`; ambient and decorative audio are intentionally not in this group.
 
-The map includes a floating cube enemy with a visible 12-meter vision cone. It is green while relaxed, yellow when it sees a player in the farthest third of its cone or hears one beyond five meters, and red when visual detection is nearer or audible movement is within five meters. World geometry blocks its vision.
+The map includes a monster that sways in place, modelled and animated after `references/monster/monster.mp4`. It has a 12-meter vision cone and three states: relaxed; suspicious when it sees a player in the farthest third of its cone or hears one beyond five meters; and attacking when visual detection is nearer or audible movement is within five meters. World geometry blocks its vision. The states do not change its behavior yet; turn on `show_vision_cone` on the `Monster` node to see the cone tinted green, yellow, or red.
+
+To change the monster, edit `body.py` (shape, colors, skin weights) or `idle.py` (poses measured from the video) in `characters/monster/source/`, then rebuild and bake it:
+
+```bash
+blender -b --python characters/monster/source/build_monster.py
+```
 
 ## North Wing
 
