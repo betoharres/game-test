@@ -1,0 +1,212 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extras": {
+   "bin_md5": "bf95670b3a8bb5dc55a9c196cbc24395"
+  }
+ },
+ "extensionsUsed": [
+  "EXT_texture_webp"
+ ],
+ "extensionsRequired": [
+  "EXT_texture_webp"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "NorthWing",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "hall_service"
+  },
+  {
+   "mesh": 1,
+   "name": "hall_service_col-colonly"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "hall_service",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "hall_service",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "hall_service_col-colonly",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5
+     },
+     "indices": 6
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "extensions": {
+    "EXT_texture_webp": {
+     "source": 0
+    }
+   },
+   "sampler": 0
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/webp",
+   "name": "hall_service",
+   "uri": "textures/hall_service.webp"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 3600,
+   "max": [
+    17.600000381469727,
+    2.369999885559082,
+    4.439999580383301
+   ],
+   "min": [
+    -17.600000381469727,
+    0,
+    -4.439999580383301
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 3600,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 3600,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 8304,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 180,
+   "max": [
+    17.600000381469727,
+    2.369999885559082,
+    4.439999580383301
+   ],
+   "min": [
+    -17.600000381469727,
+    0,
+    -4.439999580383301
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 180,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 270,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 43200,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 43200,
+   "byteOffset": 43200,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 28800,
+   "byteOffset": 86400,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 16608,
+   "byteOffset": 115200,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2160,
+   "byteOffset": 131808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2160,
+   "byteOffset": 133968,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 540,
+   "byteOffset": 136128,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 136668,
+   "uri": "hall_service.bin"
+  }
+ ]
+}

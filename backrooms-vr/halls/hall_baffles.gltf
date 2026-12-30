@@ -1,0 +1,292 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extras": {
+   "bin_md5": "e2a18bf1917726db3f161e51485a2b8b"
+  }
+ },
+ "extensionsUsed": [
+  "EXT_texture_webp"
+ ],
+ "extensionsRequired": [
+  "EXT_texture_webp"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "NorthWing",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "hall_baffles"
+  },
+  {
+   "mesh": 1,
+   "name": "hall_baffles_col-colonly"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "hall_baffles",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0
+   }
+  },
+  {
+   "doubleSided": true,
+   "name": "hall_lamp_panel",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.699999988079071,
+     0.699999988079071,
+     0.699999988079071,
+     1
+    ],
+    "metallicFactor": 0
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "hall_baffles",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "hall_baffles_col-colonly",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9
+     },
+     "indices": 10
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "extensions": {
+    "EXT_texture_webp": {
+     "source": 0
+    }
+   },
+   "sampler": 0
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/webp",
+   "name": "hall_baffles",
+   "uri": "textures/hall_baffles.webp"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1164,
+   "max": [
+    7.899999618530273,
+    2.669999837875366,
+    2.5999999046325684
+   ],
+   "min": [
+    -7.900001525878906,
+    0,
+    -2.6000003814697266
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1164,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1164,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 1746,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 16,
+   "max": [
+    6.649999618530273,
+    2.6639997959136963,
+    0.7599997520446777
+   ],
+   "min": [
+    -6.184000015258789,
+    2.6639997959136963,
+    -0.5860004425048828
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 24,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 136,
+   "max": [
+    7.899999618530273,
+    2.669999837875366,
+    2.5999999046325684
+   ],
+   "min": [
+    -7.900001525878906,
+    0,
+    -2.6000003814697266
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 136,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5123,
+   "count": 204,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 13968,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 13968,
+   "byteOffset": 13968,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 9312,
+   "byteOffset": 27936,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3492,
+   "byteOffset": 37248,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 40740,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 40932,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 128,
+   "byteOffset": 41124,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 48,
+   "byteOffset": 41252,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1632,
+   "byteOffset": 41300,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1632,
+   "byteOffset": 42932,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 408,
+   "byteOffset": 44564,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 44972,
+   "uri": "hall_baffles.bin"
+  }
+ ]
+}

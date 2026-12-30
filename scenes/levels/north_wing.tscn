@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_threshold.gltf" id="1_hall_threshold"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_pillars.gltf" id="2_hall_pillars"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_curve.gltf" id="3_hall_curve"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_doors.gltf" id="4_hall_doors"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_arches.gltf" id="5_hall_arches"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_baffles.gltf" id="6_hall_baffles"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_sunken.gltf" id="7_hall_sunken"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_lobby.gltf" id="8_hall_lobby"]
+[ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_service.gltf" id="9_hall_service"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf"]
+size = Vector3(0.06, 2.2, 0.98)
+
+[node name="NorthWing" type="Node3D"]
+
+[node name="HallThreshold" parent="." instance=ExtResource("1_hall_threshold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.34, -0.12, 5.2685)
+
+[node name="HallPillars" parent="." instance=ExtResource("2_hall_pillars")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.18, -0.12, 5.28)
+
+[node name="HallCurve" parent="." instance=ExtResource("3_hall_curve")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.25, -0.12, -5.67)
+
+[node name="HallDoors" parent="." instance=ExtResource("4_hall_doors")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -0.12, -8.12)
+
+[node name="HallArches" parent="." instance=ExtResource("5_hall_arches")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, -0.12, -8.12)
+
+[node name="HallBaffles" parent="." instance=ExtResource("6_hall_baffles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.8, -0.12, -8.12)
+
+[node name="HallSunken" parent="." instance=ExtResource("7_hall_sunken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.9, -0.12, -8.2)
+
+[node name="HallLobby" parent="." instance=ExtResource("8_hall_lobby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.2, -0.12, -8.4)
+
+[node name="HallService" parent="." instance=ExtResource("9_hall_service")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, -0.12, -13.86)
+
+[node name="ExitDoorLeaves" type="StaticBody3D" parent="."]
+
+[node name="LeftLeaf" type="CollisionShape3D" parent="ExitDoorLeaves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.61, 0.98, -5.05)
+shape = SubResource("BoxShape3D_door_leaf")
+
+[node name="RightLeaf" type="CollisionShape3D" parent="ExitDoorLeaves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.75, 0.98, -5.05)
+shape = SubResource("BoxShape3D_door_leaf")

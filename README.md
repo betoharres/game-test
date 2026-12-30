@@ -40,6 +40,8 @@ See [Experimental Multiplayer Tutorial](MULTIPLAYER.md) for LAN and internet con
 
 - `project.godot`: project settings and input actions
 - `scenes/levels/main.tscn`: starting level, multiplayer session, and HUD
+- `scenes/levels/north_wing.tscn`: hall variations that loop from the start corridor to the exit doors
+- `backrooms-vr/halls/`: one light-baked glTF per hall; `source/` holds the Blender file and scripts
 - `scenes/effects/retro_screen_effect.tscn`: reusable full-screen retro post-process
 - `scenes/player/player.tscn`: reusable player node tree
 - `scenes/enemies/placeholder_enemy.tscn`: stationary enemy detection placeholder
@@ -50,6 +52,28 @@ Player tuning values are exported on the root of `player.tscn`. The camera inclu
 The HUD's hearing-signature meter shows how far the local player's movement can alert enemies. Crouching, walking, and sprinting use separate exported sound radii. Nodes that enemies are allowed to hear belong to the `detectable_sound_emitters` Godot group and expose a `current_sound_radius`; ambient and decorative audio are intentionally not in this group.
 
 The map includes a floating cube enemy with a visible 12-meter vision cone. It is green while relaxed, yellow when it sees a player in the farthest third of its cone or hears one beyond five meters, and red when visual detection is nearer or audible movement is within five meters. World geometry blocks its vision.
+
+## North Wing
+
+The start corridor continues east into a loop of connected halls that re-enters the original level through its north exit doors:
+
+1. `HallThreshold`: extension of the start corridor
+2. `HallPillars`: wide hall broken up by columns and dead lamps
+3. `HallCurve`: quarter-circle bend with no view of the far end
+4. `HallDoors`: hotel-style corridor with wood wainscot and shut doors
+5. `HallArches`: row of arches
+6. `HallBaffles`: staggered partitions with blind corners and one low wall
+7. `HallSunken`: ramps down into a taller trough and back up
+8. `HallLobby`: vestibule behind the exit doors
+9. `HallService`: dark, narrow bypass between the doors and baffles halls; crouch to pass under the duct
+
+Each hall is a separate glTF whose collision is generated on import from its `-colonly` mesh. To change one, edit `backrooms-vr/halls/source/build_halls.py` and run it inside Blender, save the `NorthWing` scene as `halls.blend` (or edit that file directly), then bake and export:
+
+```bash
+blender -b backrooms-vr/halls/source/halls.blend --python backrooms-vr/halls/source/bake_halls.py
+```
+
+Use `-- --samples 128 --size 1024` for a quick preview. Halls light each other, so rebake all of them after moving walls or lamps. If a hall's bounds change, copy its printed `ORIGIN` into `north_wing.tscn`.
 
 ## Tests
 
