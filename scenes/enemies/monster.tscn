@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/enemies/monster.gd" id="1_monster"]
 [ext_resource type="PackedScene" path="res://characters/monster/model/monster.gltf" id="2_model"]
+[ext_resource type="Script" path="res://scripts/enemies/idle_flicker.gd" id="3_flicker"]
+[ext_resource type="Script" path="res://scripts/enemies/player_stare.gd" id="4_stare"]
 
 [sub_resource type="Gradient" id="Gradient_shadow"]
 interpolation_mode = 2
@@ -23,12 +25,21 @@ albedo_texture = SubResource("GradientTexture_shadow")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_shadow"]
 material = SubResource("StandardMaterial3D_shadow")
-size = Vector2(1.3, 1)
+size = Vector2(1.495, 1.15)
 
 [node name="Monster" type="Node3D"]
 script = ExtResource("1_monster")
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+
+[node name="IdleFlicker" type="SkeletonModifier3D" parent="Model/Rig/Skeleton3D"]
+script = ExtResource("3_flicker")
+
+[node name="PlayerStare" type="SkeletonModifier3D" parent="Model/Rig/Skeleton3D" node_paths=PackedStringArray("monster", "flicker")]
+script = ExtResource("4_stare")
+monster = NodePath("../../../..")
+flicker = NodePath("../IdleFlicker")
 
 [node name="ContactShadow" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.01, 0)
@@ -36,8 +47,10 @@ cast_shadow = 0
 mesh = SubResource("PlaneMesh_shadow")
 
 [node name="VisionOrigin" type="Marker3D" parent="."]
-position = Vector3(0, 1.85, 0)
+position = Vector3(0, 2.1275, 0)
 
 [node name="VisionCone" type="MeshInstance3D" parent="."]
 visible = false
 cast_shadow = 0
+
+[editable path="Model"]

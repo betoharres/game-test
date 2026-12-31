@@ -58,6 +58,10 @@ The HUD's hearing-signature meter shows how far the local player's movement can 
 
 The map includes a monster that sways in place, modelled and animated after `references/monster/monster.mp4`. It has a 12-meter vision cone and three states: relaxed; suspicious when it sees a player in the farthest third of its cone or hears one beyond five meters; and attacking when visual detection is nearer or audible movement is within five meters. World geometry blocks its vision. The states do not change its behavior yet; turn on `show_vision_cone` on the `Monster` node to see the cone tinted green, yellow, or red.
 
+On top of that sway, `scripts/enemies/idle_flicker.gd` makes the head and upper body flick from side to side, 5 to 10 times per second at random. Its frequency, snap time, and amplitudes are exported on the `IdleFlicker` node under the monster's skeleton in `monster.tscn`.
+
+Experimental: while a player is in the monster's vision cone, the monster freezes every 5 to 15 seconds at random and stares at them for 1 to 3 seconds, moving only its head to follow them. Losing sight of the player restarts the countdown. This is the `PlayerStare` node (`scripts/enemies/player_stare.gd`) next to `IdleFlicker`; turn off its `active` property or delete it to remove the behavior.
+
 To change the monster, edit `body.py` (shape, colors, skin weights) or `idle.py` (poses measured from the video) in `characters/monster/source/`, then rebuild and bake it:
 
 ```bash

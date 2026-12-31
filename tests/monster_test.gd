@@ -76,6 +76,21 @@ func test_physics_update_changes_state_and_cone_color_in_real_time() -> void:
 	assert_equal(_get_cone_color(), Color(_monster.attacking_color, 0.16))
 
 
+func test_visible_player_is_the_nearest_one_in_the_vision_cone() -> void:
+	_target.position = Vector3(0.0, 0.0, 4.0)
+	_monster._physics_process(0.0)
+	assert_true(_monster.visible_player == null, "Should not see behind itself.")
+
+	var nearer := Node3D.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(nearer)
+	nearer.add_to_group("players")
+	_target.position = Vector3(0.0, 0.0, -6.0)
+	nearer.position = Vector3(0.0, 0.0, -3.0)
+	_monster._physics_process(0.0)
+	assert_true(_monster.visible_player == nearer)
+	nearer.free()
+
+
 func test_idle_animation_plays_and_loops() -> void:
 	assert_true(_monster.animation_player.is_playing())
 	assert_equal(_monster.animation_player.current_animation, "idle")

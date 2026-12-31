@@ -35,6 +35,9 @@ const IDLE_ANIMATION := &"idle"
 @onready var vision_cone: MeshInstance3D = $VisionCone
 
 var current_state: State = State.RELAXED
+## Nearest player inside the vision cone with nothing in the way, or null. Updated every physics
+## frame, so check it with is_instance_valid(): the player may have left since.
+var visible_player: Node3D
 var _cone_fill_material: StandardMaterial3D
 var _cone_outline_material: StandardMaterial3D
 
@@ -52,6 +55,8 @@ func _physics_process(_delta: float) -> void:
 
 func _detect_state() -> State:
 	var detected_state := State.RELAXED
+	var nearest_distance := INF
+	visible_player = null
 	for target_node in get_tree().get_nodes_in_group(&"players"):
 		var target := target_node as Node3D
 		if target == null:
@@ -61,10 +66,17 @@ func _detect_state() -> State:
 			target.global_position,
 			_has_clear_line_of_sight(target)
 		)
-		if visual_state == State.ATTACKING:
-			return State.ATTACKING
-		if visual_state == State.SUSPICIOUS:
-			detected_state = State.SUSPICIOUS
+		if visual_state == State.RELAXED:
+			continue
+		if detected_state != State.ATTACKING:
+			detected_state = visual_state
+		var distance := _horizontal_distance_to(target.global_position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			visible_player = target
+
+	if detected_state == State.ATTACKING:
+		return State.ATTACKING
 
 	for emitter_node in get_tree().get_nodes_in_group(&"detectable_sound_emitters"):
 		var emitter := emitter_node as Node3D
