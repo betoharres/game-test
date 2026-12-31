@@ -47,6 +47,17 @@ func test_service_bypass_is_open_only_below_the_duct() -> void:
 	)
 
 
+func test_realtime_lamps_can_be_switched_back_to_the_bake() -> void:
+	var lamps := _wings[0].get_node("ServiceRealtimeLamps") as RealtimeLamps
+	var hall := lamps.get_node(lamps.hall_path) as MeshInstance3D
+	lamps.enabled = true
+	assert_true(lamps.visible)
+	assert_equal(hall.material_override, lamps.relit_material)
+	lamps.enabled = false
+	assert_true(not lamps.visible)
+	assert_true(hall.material_override == null)
+
+
 func _at_knee_height(points: Array[Vector2]) -> Array[Vector3]:
 	var path: Array[Vector3] = []
 	for point in points:

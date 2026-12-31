@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="LampShares" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/lamp_shares.gd" id="script"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/armchair_1.webp" id="armchair_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/ceiling_1.webp" id="ceiling_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/ceiling_2.webp" id="ceiling_2"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/ceiling_3.webp" id="ceiling_3"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/ceiling_lamp.webp" id="ceiling_lamp"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/exit_door.webp" id="exit_door"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/exit_sign.webp" id="exit_sign"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/furniture_1.webp" id="furniture_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_arches.webp" id="hall_arches"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_baffles.webp" id="hall_baffles"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_curve.webp" id="hall_curve"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_doors.webp" id="hall_doors"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_lobby.webp" id="hall_lobby"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_pillars.webp" id="hall_pillars"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_sunken.webp" id="hall_sunken"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/hall_threshold.webp" id="hall_threshold"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lamp.webp" id="lamp"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lower_balloons.webp" id="lower_balloons"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lower_dip.webp" id="lower_dip"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lower_ladder.webp" id="lower_ladder"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lower_mural.webp" id="lower_mural"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/lower_stairwell.webp" id="lower_stairwell"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/moquette_1.webp" id="moquette_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/moquette_2.webp" id="moquette_2"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/moquette_3.webp" id="moquette_3"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/sensor.webp" id="sensor"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/socket_1.webp" id="socket_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/vent_1.webp" id="vent_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/wall_1.webp" id="wall_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/wall_2.webp" id="wall_2"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/wall_3.webp" id="wall_3"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/window_1.webp" id="window_1"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/withe.webp" id="withe"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/lamp_shares/wood.webp" id="wood"]
+
+[resource]
+script = ExtResource("script")
+dead_lamps = PackedVector3Array(25.744, 2.544, -3.366, -14.464, 2.544, -8.392, -17.336, 2.544, -7.674, -26.670, 2.544, -8.392, -35.248, 2.541, 12.783, -33.034, 2.542, 12.783, -30.823, 2.541, 12.783, -26.398, 2.541, 12.783, -24.186, 2.541, 12.783, -21.976, 2.541, 12.783)
+failing_lamps = PackedVector3Array(20.718, 2.544, -7.674, -23.080, 2.544, -7.674, -28.609, 2.541, 12.783)
+flickering_lamps = PackedVector3Array(22.872, 2.744, 0.224, 15.692, 2.744, 10.994, 4.922, 2.544, -8.392, -4.412, 2.544, -8.392, -36.004, 2.544, -8.392, -44.620, 2.544, -9.828, 5.640, 0.414, -22.034, -18.772, 0.814, -33.522, -38.876, 0.814, -29.932, -5.695, 2.744, 5.255, -24.186, 2.541, -0.704, -48.080, 2.541, 7.639)
+meshes = PackedStringArray("NorthWing/HallThreshold/hall_threshold", "NorthWing/HallPillars/hall_pillars", "NorthWing/HallCurve/hall_curve", "NorthWing/HallDoors/hall_doors", "NorthWing/HallArches/hall_arches", "NorthWing/HallBaffles/hall_baffles", "NorthWing/HallSunken/hall_sunken", "NorthWing/HallLobby/hall_lobby", "LowerWing/LowerStairwell/lower_stairwell", "LowerWing/LowerLadder/lower_ladder", "LowerWing/LowerMural/lower_mural", "LowerWing/LowerBalloons/lower_balloons", "LowerWing/LowerDip/lower_dip", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms", "Backrooms")
+surfaces = PackedStringArray("", "", "", "", "", "", "", "", "", "", "", "", "", "Vent_1", "Exit_Door", "Exit_Sign", "Exit_Traslucent", "Wood", "Withe", "Sensor", "Emission_Red", "Lamp", "Translucent", "Moquette_3", "ArmChair_1", "Ceiling_1", "Wall_1", "Ceiling_2", "Moquette_1", "Ceiling_Lamp", "Traslucent", "Socket_1", "Furniture_1", "Window_1", "Wall_3", "Wall_2", "Moquette_2", "Ceiling_3")
+lamps = PackedInt32Array(4, -1, 4, 3, 0, 3, 5, 0, 6, 5, 1, 7, 7, 8, 8, 7, 9, -1, 9, -1, 10, -1, 11, -1, 11, -1, 12, 14, 8, 2, 2, 14, 2, 14, 2, 14, 12, 14, 12, 13, 12, 13, 12, -1, 12, -1, 14, -1, 12, -1, 12, -1, 12, -1, 13, 2, 12, -1, 14, 12, 14, 12, 12, 2, 14, 12, 12, -1, 14, -1, 2, 13, 13, 2, 14, -1)
+maps = Array[Texture2D]([ExtResource("hall_threshold"), ExtResource("hall_pillars"), ExtResource("hall_curve"), ExtResource("hall_doors"), ExtResource("hall_arches"), ExtResource("hall_baffles"), ExtResource("hall_sunken"), ExtResource("hall_lobby"), ExtResource("lower_stairwell"), ExtResource("lower_ladder"), ExtResource("lower_mural"), ExtResource("lower_balloons"), ExtResource("lower_dip"), ExtResource("vent_1"), ExtResource("exit_door"), ExtResource("exit_sign"), ExtResource("exit_sign"), ExtResource("wood"), ExtResource("withe"), ExtResource("sensor"), ExtResource("sensor"), ExtResource("lamp"), ExtResource("lamp"), ExtResource("moquette_3"), ExtResource("armchair_1"), ExtResource("ceiling_1"), ExtResource("wall_1"), ExtResource("ceiling_2"), ExtResource("moquette_1"), ExtResource("ceiling_lamp"), ExtResource("ceiling_lamp"), ExtResource("socket_1"), ExtResource("furniture_1"), ExtResource("window_1"), ExtResource("wall_3"), ExtResource("wall_2"), ExtResource("moquette_2"), ExtResource("ceiling_3")])

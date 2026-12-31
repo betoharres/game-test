@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_sunken.gltf" id="7_hall_sunken"]
 [ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_lobby.gltf" id="8_hall_lobby"]
 [ext_resource type="PackedScene" path="res://backrooms-vr/halls/hall_service.gltf" id="9_hall_service"]
+[ext_resource type="Script" path="res://scripts/world/realtime_lamps.gd" id="10_realtime_lamps"]
+[ext_resource type="Material" path="res://backrooms-vr/halls/hall_service_relit.tres" id="11_service_relit"]
+[ext_resource type="Script" path="res://scripts/world/flicker_lamp.gd" id="12_flicker_lamp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf"]
 size = Vector3(0.06, 2.2, 0.98)
@@ -41,6 +44,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.2, -0.12, -8.4)
 
 [node name="HallService" parent="." instance=ExtResource("9_hall_service")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, -0.12, -13.86)
+
+[node name="ServiceRealtimeLamps" type="Node3D" parent="."]
+script = ExtResource("10_realtime_lamps")
+hall_path = NodePath("../HallService/hall_service")
+relit_material = ExtResource("11_service_relit")
+
+[node name="CorridorLamp" type="Node3D" parent="ServiceRealtimeLamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.95, -14.65)
+script = ExtResource("12_flicker_lamp")
+
+[node name="Light" type="OmniLight3D" parent="ServiceRealtimeLamps/CorridorLamp"]
+light_color = Color(0.763, 0.843, 1, 1)
+light_energy = 0.04
+light_specular = 0.0
+shadow_enabled = true
+omni_range = 14.0
+omni_attenuation = 2.0
+
+[node name="CornerLamp" type="Node3D" parent="ServiceRealtimeLamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65, 1.95, -17.3)
+script = ExtResource("12_flicker_lamp")
+
+[node name="Light" type="OmniLight3D" parent="ServiceRealtimeLamps/CornerLamp"]
+light_color = Color(0.763, 0.843, 1, 1)
+light_energy = 0.04
+light_specular = 0.0
+shadow_enabled = true
+omni_range = 14.0
+omni_attenuation = 2.0
 
 [node name="ExitDoorLeaves" type="StaticBody3D" parent="."]
 

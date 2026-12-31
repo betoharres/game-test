@@ -111,6 +111,28 @@ blender -b backrooms-vr/halls/source/halls.blend --python backrooms-vr/halls/sou
 
 Use `-- --samples 128 --size 1024` for a quick preview, and `--only lower_dip lower_sky` to bake selected halls. Halls light their neighbours, so rebake those too after moving walls or lamps. If a hall's bounds change, copy its printed `ORIGIN` into the wing's scene.
 
+### Real-Time Lamps (Experimental)
+
+Two bulbs in `HallService`, near the monster, are Godot lights instead of baked ones, so they cast moving shadows. Turn off `enabled` on `ServiceRealtimeLamps` in `north_wing.tscn` to compare with the full bake. `relight_hall.py` bakes a hall without the direct light of chosen lamps:
+
+```bash
+blender -b backrooms-vr/halls/source/halls.blend --python backrooms-vr/halls/source/relight_hall.py -- hall_service hall_service_light.002 hall_service_light.003
+```
+
+Their bounced light stays baked, but dims with them. Rerun it after rebaking the hall.
+
+### Faulty Lamps
+
+`LevelLamps` in `main.tscn` makes 12 baked ceiling lamps flicker at random and leaves three areas almost dark, each with one lamp that sputters on now and then: `HallCurve`, `HallBaffles`, and the southern hall of the original level. Turn off `enabled` to compare with the full bake, or change `dark_level` to make the dark halls lighter. It only runs in the game, not in the editor.
+
+The textures are not changed. Instead, `lamp_shares.py` bakes how much of each surface's light comes from the chosen lamps, which are listed at its top. Rerun it after changing that list or rebaking halls; it took about 45 minutes:
+
+```bash
+blender -b backrooms-vr/halls/source/halls.blend --python backrooms-vr/halls/source/lamp_shares.py
+```
+
+`FlickerLamp` (`scripts/world/flicker_lamp.gd`) decides when each lamp flickers. Any of them within `lamp_flicker_distance` of the monster also flickers while it stares at a player.
+
 `hall_kit.py` holds the shared geometry builder and materials; `patterns.py` paints the wallpapers, murals and sky.
 
 ## Tests

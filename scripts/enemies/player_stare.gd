@@ -22,6 +22,8 @@ const EYE_OFFSET := Vector3(0.0, 0.08, 0.0)
 @export_range(0.0, 60.0, 0.5, "suffix:s") var min_interval: float = 5.0
 ## Longest time a player has to stay in view before a stare, and between two stares.
 @export_range(0.0, 60.0, 0.5, "suffix:s") var max_interval: float = 15.0
+## Lamps this close flicker for as long as the stare lasts.
+@export_range(0.0, 30.0, 0.5, "suffix:m") var lamp_flicker_distance: float = 6.0
 ## Time taken to turn towards the player, and back.
 @export_range(0.01, 1.0, 0.01, "suffix:s") var turn_time: float = 0.1
 ## Farthest the head turns, for players who leave the monster's view during a stare.
@@ -81,6 +83,10 @@ func _start_staring(player: Node3D) -> void:
 	monster.animation_player.pause()
 	if flicker != null:
 		flicker.pause(_stare_left)
+	for node in get_tree().get_nodes_in_group(FlickerLamp.GROUP):
+		var lamp := node as FlickerLamp
+		if lamp.global_position.distance_to(monster.global_position) <= lamp_flicker_distance:
+			lamp.flicker_for(_stare_left)
 
 
 func _get_angles_to(player: Node3D) -> Vector2:

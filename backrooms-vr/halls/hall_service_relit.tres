@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://backrooms-vr/halls/relit_hall.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/textures/hall_service_static.webp" id="2_static"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/textures/hall_service_albedo.webp" id="3_albedo"]
+[ext_resource type="Texture2D" path="res://backrooms-vr/halls/textures/hall_service_bounce.webp" id="4_bounce"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/static_light = ExtResource("2_static")
+shader_parameter/surface_color = ExtResource("3_albedo")
+shader_parameter/lamp_shares = ExtResource("4_bounce")
